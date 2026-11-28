@@ -7,7 +7,7 @@ Built for **ITE101: Mobile Application Development, Final Project** (mobile-firs
 | | |
 | --- | --- |
 | 🌐 Live app | `<your-site>.netlify.app` |
-| 🔌 Backend API | `/api/v1` |
+| 🔌 Backend API | `https://new-folder-t1n5.onrender.com/api/v1` |
 | 🎥 Backup demo video | `<link-to-screen-recording>` |
 
 This repository contains the **frontend only**. It talks to the Brew Go Express.js REST API (`/api/v1`) and never contacts the payment provider (Maya) or any AI service directly.
