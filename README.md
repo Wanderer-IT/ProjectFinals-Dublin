@@ -1,4 +1,4 @@
-# Brew Go: Frontend
+# Brew Go
 
 Brew Go is a mobile-first coffee ordering **Progressive Web App (PWA)**. Customers can browse the menu, order ahead for pickup or delivery, pay online, reorder favorites, and earn rewards. It also works offline for browsing the menu and viewing the saved cart.
 
