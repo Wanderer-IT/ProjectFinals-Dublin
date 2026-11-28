@@ -71,7 +71,6 @@ cp .env.example .env
 Edit `.env`:
 
 ```env
-# Only the PUBLIC base URL of your Express API. Never put secret keys in this frontend.
 VITE_API_BASE_URL= https://new-folder-t1n5.onrender.com/api/v1
 ```
 
