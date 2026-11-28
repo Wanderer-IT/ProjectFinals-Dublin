@@ -1,4 +1,4 @@
-# ☕ Brew Go: Frontend
+# Brew Go: Frontend
 
 Brew Go is a mobile-first coffee ordering **Progressive Web App (PWA)**. Customers can browse the menu, order ahead for pickup or delivery, pay online, reorder favorites, and earn rewards. It also works offline for browsing the menu and viewing the saved cart.
 
@@ -6,15 +6,15 @@ Built for **ITE101: Mobile Application Development, Final Project** (mobile-firs
 
 | | |
 | --- | --- |
-| 🌐 Live app | `https://projectfinals-dublin.netlify.app` |
-| 🔌 Backend API | `https://new-folder-t1n5.onrender.com/api/v1` |
-| 🎥 Backup demo video | `<link-to-screen-recording>` |
+| Live app | `https://projectfinals-dublin.netlify.app` |
+| Backend API | `https://new-folder-t1n5.onrender.com/api/v1` |
+| Backup demo video | `<link-to-screen-recording>` |
 
 This repository contains the **frontend only**. It talks to the Brew Go Express.js REST API (`/api/v1`) and never contacts the payment provider (Maya) or any AI service directly.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Menu / Dashboard**: search, Hot / Iced / Pastries tabs, and filters stored in the URL so Back and shared links work
 - **Product details**: options, quantity stepper, add to cart
@@ -30,7 +30,7 @@ This repository contains the **frontend only**. It talks to the Brew Go Express.
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Area | Tools |
 | --- | --- |
@@ -44,7 +44,7 @@ This repository contains the **frontend only**. It talks to the Brew Go Express.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -72,12 +72,10 @@ Edit `.env`:
 
 ```env
 # Only the PUBLIC base URL of your Express API. Never put secret keys in this frontend.
-VITE_API_BASE_URL=https://your-api-host.onrender.com/api/v1
+VITE_API_BASE_URL= https://new-folder-t1n5.onrender.com/api/v1
 ```
 
-For a local backend, use something like `http://localhost:3000/api/v1`.
-
-> ⚠️ Anything prefixed with `VITE_` is bundled into the app and visible to users. Do **not** store secret keys here.
+Anything prefixed with `VITE_` is bundled into the app and visible to users. Do **not** store secret keys here.
 
 ### Run the app
 
@@ -95,11 +93,11 @@ Open <http://localhost:5173>.
 | `npm run build` | Create a production build in `dist/` |
 | `npm run preview` | Serve the production build locally (`--host`, so you can test on your phone) |
 
-> 💡 The service worker is generated in the production build. To test install, offline mode, and caching, use `npm run build && npm run preview` rather than `npm run dev`.
+The service worker is generated in the production build. To test install, offline mode, and caching, use `npm run build && npm run preview` rather than `npm run dev`.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 frontend/
@@ -127,7 +125,7 @@ frontend/
 
 ---
 
-## 🗺️ Routes
+## Routes
 
 | Path | Page | Access |
 | --- | --- | --- |
@@ -136,18 +134,18 @@ frontend/
 | `/ai-assistant` | AI assistant | Public |
 | `/contact` | Contact | Public |
 | `/login`, `/register` | Authentication | Public |
-| `/cart`, `/checkout` | Cart and checkout | 🔒 Logged in |
-| `/payment/success`, `/payment/cancelled` | Payment result | 🔒 Logged in |
-| `/orders`, `/orders/:id` | Order history and details | 🔒 Logged in |
-| `/rewards` | Rewards | 🔒 Logged in |
-| `/favorites`, `/notifications`, `/profile` | Account pages | 🔒 Logged in |
+| `/cart`, `/checkout` | Cart and checkout | Logged in |
+| `/payment/success`, `/payment/cancelled` | Payment result | Logged in |
+| `/orders`, `/orders/:id` | Order history and details | Logged in |
+| `/rewards` | Rewards | Logged in |
+| `/favorites`, `/notifications`, `/profile` | Account pages | Logged in |
 | `*` | Not found | Public |
 
 There is no admin UI in this build; staff use the API directly (for example through Postman).
 
 ---
 
-## 🔌 API Contract
+## API Contract
 
 All requests go through `src/api/client.js` to `${VITE_API_BASE_URL}`.
 
@@ -178,7 +176,7 @@ The `requestId` is shown in error alerts as a "Reference" for support.
 
 ---
 
-## 💳 Payment Flow (Maya Sandbox)
+## Payment Flow (Maya Sandbox)
 
 1. The customer submits checkout; the frontend sends `POST /checkout` with an **`Idempotency-Key`** header (`bg-<uuid>`), so a double tap or retry can never create two orders.
 2. For online payment, the API returns a hosted checkout URL and the app redirects to it. **The frontend never talks to Maya directly.**
@@ -188,9 +186,9 @@ The `requestId` is shown in error alerts as a "Reference" for support.
 
 ---
 
-## 📲 PWA & Offline Support
+## PWA & Offline Support
 
-- **Manifest**: standalone display, portrait orientation, theme color `#5b2f1a`, with standard and maskable icons
+- **Manifest**: standalone display, portrait orientation, with standard and maskable icons
 - **Update flow**: `registerType: "prompt"`, so users get a reload prompt when a new version is ready
 - **Precache**: the full app shell
 - **Runtime caching**
@@ -206,7 +204,7 @@ The `requestId` is shown in error alerts as a "Reference" for support.
 
 ---
 
-## 🔒 Security Notes
+## Security Notes
 
 - No secret keys, payment URLs, or AI keys in the frontend
 - Auth token kept in `localStorage` under `brewgo.token`; expired sessions are handled globally
@@ -216,7 +214,7 @@ The `requestId` is shown in error alerts as a "Reference" for support.
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 The app is a static single-page app deployed on **Netlify**. The SPA rewrite lives in `public/_redirects`, so direct links like `/products/:id` or `/payment/success` never return a hosting 404.
 
@@ -231,7 +229,7 @@ Set `VITE_API_BASE_URL` in Netlify's environment variables before the first buil
 
 ---
 
-## 📚 React Syllabus Coverage
+## React Syllabus Coverage
 
 | # | Topic | Where to find it |
 | --- | --- | --- |
@@ -246,7 +244,7 @@ Set `VITE_API_BASE_URL` in Netlify's environment variables before the first buil
 
 ---
 
-## 📱 Mobile Viewports Tested
+## Mobile Viewports Tested
 
 The UI is built for handheld touchscreens: sticky bottom navigation, slide-up bottom sheets, card layouts, and tap targets of at least 44 × 44 px. On wider screens the app stays a centered 480px shell instead of stretching.
 
@@ -261,7 +259,7 @@ The UI is built for handheld touchscreens: sticky bottom navigation, slide-up bo
 
 ---
 
-## 🔦 Lighthouse Audit (Mobile Preset)
+## Lighthouse Audit (Mobile Preset)
 
 Run Chrome Lighthouse (Mobile device preset) against the **live production URL**, then fill in your scores and add the screenshot or PDF.
 
@@ -273,16 +271,16 @@ Run Chrome Lighthouse (Mobile device preset) against the **live production URL**
 | SEO | ≥ 80 | ☐ _ / 100 |
 | PWA installability | 100% pass | ☐ |
 
-📎 Proof: `docs/lighthouse-report.pdf` (or screenshot: `docs/lighthouse.png`)
+Proof: `docs/lighthouse-report.pdf` (or screenshot: `docs/lighthouse.png`)
 
 ---
 
-## ✅ Checklist
+## Checklist
 
 See [`CHECKLIST.md`](./CHECKLIST.md) for the status of the API contract alignment, payment flow, grounded AI interface, PWA, and offline requirements.
 
 ---
 
-## 📄 License
+## License
 
 Academic project for ITE101: Mobile Application Development. Individual submission.
