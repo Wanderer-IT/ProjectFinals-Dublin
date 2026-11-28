@@ -1,63 +1,288 @@
-# Brew Go PWA
+# ☕ Brew Go: Frontend
 
-Mobile-first, installable, offline-aware coffee ordering app. React + Vite + `vite-plugin-pwa` (Workbox).
-It talks only to the Brew Go REST API (`/api/v1`) and contains **no backend code and no secret keys**.
+Brew Go is a mobile-first coffee ordering **Progressive Web App (PWA)**. Customers can browse the menu, order ahead for pickup or delivery, pay online, reorder favorites, and earn rewards. It also works offline for browsing the menu and viewing the saved cart.
 
-## Run it
+Built for **ITE101: Mobile Application Development, Final Project** (mobile-first E-Commerce PWA with React + Vite).
+
+| | |
+| --- | --- |
+| 🌐 Live app | `<your-site>.netlify.app` |
+| 🔌 Backend API | `/api/v1` |
+| 🎥 Backup demo video | `<link-to-screen-recording>` |
+
+This repository contains the **frontend only**. It talks to the Brew Go Express.js REST API (`/api/v1`) and never contacts the payment provider (Maya) or any AI service directly.
+
+---
+
+## ✨ Features
+
+- **Menu / Dashboard**: search, Hot / Iced / Pastries tabs, and filters stored in the URL so Back and shared links work
+- **Product details**: options, quantity stepper, add to cart
+- **Cart sheet**: popup bottom sheet with coupon support; totals are always calculated by the server
+- **Checkout**: pickup (ASAP or scheduled) or delivery, E-Wallet / Card / Cash (pay at counter, pickup only)
+- **Maya payment flow**: redirect to the hosted checkout page, then verify the result with the backend
+- **Orders**: history, order details, cancel, reorder
+- **Rewards**: points, rewards catalog, redeemable coupons, daily streak check-in, history
+- **Favorites**, **Notifications**, **Profile** (including saved payment methods), **Contact**
+- **AI Assistant**: describe what you're craving and get menu recommendations (labeled "AI-Assisted", with an automatic keyword-search fallback)
+- **Auth**: register / login with email or phone, Terms of Service and Privacy Policy acceptance, protected routes
+- **PWA**: installable, app-shell precache, update prompt, offline banner
+
+---
+
+## 🧰 Tech Stack
+
+| Area | Tools |
+| --- | --- |
+| UI | React 19 |
+| Routing | React Router 7 (with route-level code splitting via `React.lazy`) |
+| Build tool | Vite 8 |
+| PWA | `vite-plugin-pwa` (Workbox) |
+| State | React Context (Auth, Cart, Favorites, Toast, Network status) |
+| Styling | Plain CSS (`src/index.css`) |
+| Hosting | Netlify over HTTPS (SPA rewrites included) |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 18 or newer
+- npm
+- A running Brew Go API (local or deployed)
+
+### Installation
 
 ```bash
+# 1. Clone the repository
+git clone <your-repo-url>
+cd frontend
+
+# 2. Install dependencies
 npm install
-cp .env.example .env          # VITE_API_BASE_URL=https://new-folder-t1n5.onrender.com/api/v1
-npm run dev                   # development (the service worker is OFF in dev)
-npm run build && npm run preview   # production build WITH the service worker (use this to test the PWA)
+
+# 3. Create your environment file
+cp .env.example .env
 ```
 
-Start the API first (see the API README: `npm start`). Demo login: `maya.santos@email.com` / `Password123`.
+### Environment variables
 
-To pay with real Maya sandbox: run the API with `PAYMENT_PROVIDER=maya` (default when you copy its `.env.example`), add something to the cart, choose **Maya / E-wallet** or **Card** at checkout, and use Maya's sandbox test wallet or cards listed in the API README.
+Edit `.env`:
 
-## Where each requirement lives
+```env
+# Only the PUBLIC base URL of your Express API. Never put secret keys in this frontend.
+VITE_API_BASE_URL=https://your-api-host.onrender.com/api/v1
+```
 
-| Finals requirement | Where |
-|---|---|
-| Semantic HTML + responsive CSS tokens | `index.html`, `src/index.css` (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, CSS variables, grid/flex) |
-| Reusable components | `src/components/` (`ProductCard`, `BottomNav`, `OfflineBanner`, `SkeletonLoader`, `BottomSheet`, `QuantityStepper`, `ReloadPrompt`...) |
-| Props + `useState` | `QuantityStepper`, `ProductDetail` (options, quantity), filter sheet in `Products` |
-| `useEffect` + cleanup | `hooks/useFetch.js`, `hooks/usePagedList.js` (AbortController), `hooks/useOnlineStatus.js`, polling in `Orders`/`OrderDetail`, cart sync in `CartContext` |
-| Conditional rendering + lists + keys | skeletons, `EmptyState`, `ErrorAlert`, product/order lists with stable `key` |
-| Context | `AuthContext` (token + role), `CartContext` (optimistic updates synced with `/cart`), `NetworkStatusContext`, `FavoritesContext`, `ToastContext` |
-| Controlled forms + validation | `Login`, `Register`, `Checkout`, `Contact`, coupon box, `AiAssistant`, search (debounced), `utils/validators.js` |
-| Routing (react-router-dom) | `src/App.jsx`: `/`, `/products`, `/products/:id`, `/ai-assistant`, `/cart`, `/checkout`, `/payment/success`, `/payment/cancelled`, `/orders`, `/orders/:id`, `/login`, `/register`, plus `/rewards`, `/profile`, `/favorites`, `/notifications`, `/contact` and a 404. `ProtectedRoute` guards customer pages. |
-| `/admin/*` | **Not built** (optional in the brief). Staff actions are available through the API (Postman collection). |
-| API envelope + error codes | `src/api/client.js` (parses `{success,data,meta}` / `{success:false,error,requestId}`; 401 -> login), `utils/errors.js` (codes -> friendly messages) |
-| Idempotent checkout | `pages/Checkout.jsx` + `utils/idempotency.js` (new `Idempotency-Key` per attempt, button disabled while in flight) |
-| Truthful payment return pages | `pages/PaymentResult.jsx` (asks the API to verify with Maya, then shows the order's real status; never marks paid itself) |
-| Grounded AI UI | `pages/AiAssistant.jsx` ("AI-Assisted" label, 200-char limit, no `dangerouslySetInnerHTML`, 503 -> keyword-search fallback) |
-| Manifest + icons | `vite.config.js` (name, short_name, `display: standalone`, `orientation: portrait`, theme/background colors, 192 + 512 PNG, 512 is `any maskable`), `public/icons/` |
-| App shell precache | Workbox `globPatterns` in `vite.config.js` |
-| Runtime caching | `StaleWhileRevalidate` for `/api/v1/products|categories|branches`, `CacheFirst` for product images, `NetworkOnly` for auth/checkout/payments/cart/orders/users/webhooks and every POST/PATCH/PUT/DELETE; only status `0` and `200` are cached |
-| Offline UX | `OfflineBanner` (persistent while `navigator.onLine` is false); saved menu browsable; cart viewable from a local copy; Checkout, Login, Register, AI, Add to cart disabled with messages |
-| Update prompt | `ReloadPrompt` (`registerType: 'prompt'`) |
-| Lazy routes | `React.lazy` for every page in `App.jsx` |
-| SPA rewrites | `vercel.json`, `public/_redirects` (Netlify) |
+For a local backend, use something like `http://localhost:3000/api/v1`.
 
-## Design notes
+> ⚠️ Anything prefixed with `VITE_` is bundled into the app and visible to users. Do **not** store secret keys here.
 
-- **Public menu GETs go out without the login token** (`auth:false`), so the service worker can cache them safely: a cached response can never leak one customer's data to another. Favorites are loaded separately (`FavoritesContext`).
-- The cart copy in `localStorage` is **only for viewing offline**. Totals always come from the server.
-- System font stack (no web fonts): faster first paint and nothing extra to cache offline.
-- Pickup "QR": the app shows the big pickup code (e.g. `BG-8921`). No QR library was added.
+### Run the app
 
-## Deploy (Vercel or Netlify, HTTPS)
+```bash
+npm run dev
+```
 
-1. Set `VITE_API_BASE_URL` to your **HTTPS** API URL (for example `https://brewgo-api.example.com/api/v1`).
-2. On the API: set `FRONTEND_URL` and `CORS_ORIGINS` to your deployed app URL (otherwise the browser blocks requests and Maya sends customers back to localhost).
-3. Build command `npm run build`, output folder `dist`. The SPA rewrite files are already included, so `/products/1` and `/payment/success` never 404.
+Open <http://localhost:5173>.
 
-## Before your defense (things only you can do)
+### Scripts
 
-- [ ] Run **Lighthouse** (Chrome DevTools, Mobile preset) on the live URL and screenshot all five scores: Performance >= 75, Accessibility >= 85, Best Practices >= 85, SEO >= 80, PWA installable. I could not run Lighthouse or a real browser while building this, so no scores are claimed here. If Performance is low, the usual fixes are real compressed product photos and checking that the API is not slow to wake up.
-- [ ] Check the four viewports in DevTools (360x800, 390x844, 412x915, 800x600) for horizontal scrolling.
-- [ ] DevTools > Application: manifest has no warnings, service worker is activated, `menu-api-cache` and `product-images` fill up, then tick **Offline** and reload.
-- [ ] Do one full sandbox payment (Maya wallet + a card) and one cash order.
-- [ ] Be ready to explain: why `-D` for `vite-plugin-pwa`, precache vs runtime cache, why mutations are `NetworkOnly`, what the Idempotency-Key prevents, and why the payment return page asks the server instead of trusting the URL.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally (`--host`, so you can test on your phone) |
+
+> 💡 The service worker is generated in the production build. To test install, offline mode, and caching, use `npm run build && npm run preview` rather than `npm run dev`.
+
+---
+
+## 📁 Project Structure
+
+```
+frontend/
+├── public/
+│   ├── icons/              # PWA icons (192, 512, maskable, apple-touch)
+│   ├── favicon.png
+│   └── _redirects          # SPA fallback for Netlify
+├── src/
+│   ├── api/
+│   │   ├── client.js       # The only file that calls fetch(); ApiError + envelope parsing
+│   │   ├── endpoints.js    # One thin wrapper per API endpoint
+│   │   └── session.js      # Token storage + 401 handler
+│   ├── components/         # Reusable UI (ProductCard, CartSheet, BottomNav, ErrorAlert, ...)
+│   ├── context/            # Auth, Cart, Favorites, Toast, NetworkStatus providers
+│   ├── hooks/              # useFetch, usePagedList, useDebounce, useOnlineStatus
+│   ├── pages/              # One file per route (Home, Checkout, Orders, Rewards, ...)
+│   ├── utils/              # pricing, validators, formatting, errors, idempotency
+│   ├── App.jsx             # Routes, lazy loading, protected routes
+│   ├── main.jsx
+│   └── index.css
+├── CHECKLIST.md            # API contract and PWA requirements status
+├── vite.config.js          # Vite + PWA/Workbox configuration
+└── package.json
+```
+
+---
+
+## 🗺️ Routes
+
+| Path | Page | Access |
+| --- | --- | --- |
+| `/` | Home / menu | Public |
+| `/products/:id` | Product detail | Public |
+| `/ai-assistant` | AI assistant | Public |
+| `/contact` | Contact | Public |
+| `/login`, `/register` | Authentication | Public |
+| `/cart`, `/checkout` | Cart and checkout | 🔒 Logged in |
+| `/payment/success`, `/payment/cancelled` | Payment result | 🔒 Logged in |
+| `/orders`, `/orders/:id` | Order history and details | 🔒 Logged in |
+| `/rewards` | Rewards | 🔒 Logged in |
+| `/favorites`, `/notifications`, `/profile` | Account pages | 🔒 Logged in |
+| `*` | Not found | Public |
+
+There is no admin UI in this build; staff use the API directly (for example through Postman).
+
+---
+
+## 🔌 API Contract
+
+All requests go through `src/api/client.js` to `${VITE_API_BASE_URL}`.
+
+**Success**
+
+```json
+{ "success": true, "data": { }, "meta": { } }
+```
+
+**Error**
+
+```json
+{ "success": false, "error": { "code": "...", "message": "...", "details": { } }, "requestId": "..." }
+```
+
+Errors are turned into a typed `ApiError` (`status`, `code`, `message`, `details`, `requestId`, `retryAfter`) and handled consistently:
+
+| Status | Behavior |
+| --- | --- |
+| 401 | Session cleared, redirect to login, return URL preserved |
+| 403 | "Not authorized" message, no redirect loop |
+| 409 | Stock conflict or invalid order state, prompt to refresh |
+| 422 | Field-level errors shown on inputs (including expired coupons) |
+| 503 | AI unavailable, falls back to menu keyword search |
+| Network | Friendly offline / unreachable message |
+
+The `requestId` is shown in error alerts as a "Reference" for support.
+
+---
+
+## 💳 Payment Flow (Maya Sandbox)
+
+1. The customer submits checkout; the frontend sends `POST /checkout` with an **`Idempotency-Key`** header (`bg-<uuid>`), so a double tap or retry can never create two orders.
+2. For online payment, the API returns a hosted checkout URL and the app redirects to it. **The frontend never talks to Maya directly.**
+3. After payment, Maya returns the customer to `/payment/success` or `/payment/cancelled`.
+4. These pages are **informational only**. They never mark an order paid or cancelled. They call `POST /orders/:id/reconcile` and `GET /orders/:id`, and display whatever status the backend reports (with polling and a "Check again" button while pending).
+5. Cash orders (pickup only) are confirmed immediately without a redirect.
+
+---
+
+## 📲 PWA & Offline Support
+
+- **Manifest**: standalone display, portrait orientation, theme color `#5b2f1a`, with standard and maskable icons
+- **Update flow**: `registerType: "prompt"`, so users get a reload prompt when a new version is ready
+- **Precache**: the full app shell
+- **Runtime caching**
+
+| Resource | Strategy |
+| --- | --- |
+| Menu data (`products`, `categories`, `branches`) | Stale-While-Revalidate (24 hours, max 100 entries) |
+| Product images and icons | Cache First (30 days, max 80 entries) |
+| Auth, cart, checkout, orders, payments, users, rewards, favorites, notifications, AI, contact | **Network Only** |
+| Any `POST` / `PATCH` / `PUT` / `DELETE` to `/api/v1/` | **Network Only** |
+
+- **Offline UX**: an offline banner is shown, checkout and the AI assistant are disabled, and the cart is viewable from a local copy. Totals are never trusted from that copy.
+
+---
+
+## 🔒 Security Notes
+
+- No secret keys, payment URLs, or AI keys in the frontend
+- Auth token kept in `localStorage` under `brewgo.token`; expired sessions are handled globally
+- No `dangerouslySetInnerHTML`; all text is rendered as plain, escaped text
+- Client-side validation is for instant feedback only; the server validates again
+- Prices, stock, and totals always come from the API, never from AI text or cached data
+
+---
+
+## 🌐 Deployment
+
+The app is a static single-page app deployed on **Netlify**. The SPA rewrite lives in `public/_redirects`, so direct links like `/products/:id` or `/payment/success` never return a hosting 404.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Environment variable | `VITE_API_BASE_URL` |
+| Node version | 22 (set `NODE_VERSION` if the build fails) |
+
+Set `VITE_API_BASE_URL` in Netlify's environment variables before the first build. On the API side, make sure your CORS settings allow the deployed frontend URL.
+
+---
+
+## 📚 React Syllabus Coverage
+
+| # | Topic | Where to find it |
+| --- | --- | --- |
+| 1 | Semantic HTML5 and mobile CSS | `index.html`, `src/index.css` (CSS custom properties, Flexbox/Grid, 480px centered shell) |
+| 2 | JSX and modular components | `src/components/` (UI primitives) vs `src/pages/` (route views) |
+| 3 | Props and local state (`useState`) | `QuantityStepper`, `BottomSheet`, `CartSheet`, filter tabs in `Home` |
+| 4 | Side effects (`useEffect`) | `useFetch` / `usePagedList` (AbortController cleanup), `useOnlineStatus`, cart cache sync |
+| 5 | Conditional rendering and lists | `SkeletonLoader`, `EmptyState`, `ErrorAlert` (mapped to backend error codes), keyed lists |
+| 6 | Lifting state and Context | `AuthContext`, `CartContext`, `FavoritesContext`, `NetworkStatusContext`, `ToastContext` |
+| 7 | Forms and controlled inputs | Login, Register, Checkout, coupon entry, search, AI prompt, Contact (`utils/validators.js`) |
+| 8 | Client-side routing | `src/App.jsx`: deep links, `ProtectedRoute`, payment callback routes, custom 404 |
+
+---
+
+## 📱 Mobile Viewports Tested
+
+The UI is built for handheld touchscreens: sticky bottom navigation, slide-up bottom sheets, card layouts, and tap targets of at least 44 × 44 px. On wider screens the app stays a centered 480px shell instead of stretching.
+
+| Viewport | Size (W × H) | Device class | Verified |
+| --- | --- | --- | --- |
+| Compact mobile (baseline) | 360 × 800 | Small Android | ☐ |
+| Standard modern mobile | 390 × 844 | iPhone 14/15/16 | ☐ |
+| Large mobile / phablet | 412 × 915 | Pixel / Galaxy | ☐ |
+| Compact landscape / tablet | 800 × 600 | Centered mobile shell | ☐ |
+
+> Tick each box after checking it in Chrome DevTools device mode (no horizontal scroll, bottom nav not truncated, sticky action bars working).
+
+---
+
+## 🔦 Lighthouse Audit (Mobile Preset)
+
+Run Chrome Lighthouse (Mobile device preset) against the **live production URL**, then fill in your scores and add the screenshot or PDF.
+
+| Category | Minimum | My score |
+| --- | --- | --- |
+| Performance | ≥ 75 | ☐ _ / 100 |
+| Accessibility | ≥ 85 | ☐ _ / 100 |
+| Best Practices | ≥ 85 | ☐ _ / 100 |
+| SEO | ≥ 80 | ☐ _ / 100 |
+| PWA installability | 100% pass | ☐ |
+
+📎 Proof: `docs/lighthouse-report.pdf` (or screenshot: `docs/lighthouse.png`)
+
+---
+
+## ✅ Checklist
+
+See [`CHECKLIST.md`](./CHECKLIST.md) for the status of the API contract alignment, payment flow, grounded AI interface, PWA, and offline requirements.
+
+---
+
+## 📄 License
+
+Academic project for ITE101: Mobile Application Development. Individual submission.
