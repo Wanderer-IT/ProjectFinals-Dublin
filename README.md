@@ -6,7 +6,7 @@ Built for **ITE101: Mobile Application Development, Final Project** (mobile-firs
 
 | | |
 | --- | --- |
-| 🌐 Live app | `<your-site>.netlify.app` |
+| 🌐 Live app | `https://projectfinals-dublin.netlify.app` |
 | 🔌 Backend API | `https://new-folder-t1n5.onrender.com/api/v1` |
 | 🎥 Backup demo video | `<link-to-screen-recording>` |
 
