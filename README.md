@@ -34,13 +34,13 @@ This repository contains the **frontend only**. It talks to the Brew Go Express.
 
 | Area | Tools |
 | --- | --- |
-| UI | React 19 |
-| Routing | React Router 7 (with route-level code splitting via `React.lazy`) |
-| Build tool | Vite 8 |
+| UI | React |
+| Routing | React Router |
+| Build tool | Vite |
 | PWA | `vite-plugin-pwa` (Workbox) |
 | State | React Context (Auth, Cart, Favorites, Toast, Network status) |
 | Styling | Plain CSS (`src/index.css`) |
-| Hosting | Netlify over HTTPS (SPA rewrites included) |
+| Hosting | Netlify over HTTPS |
 
 ---
 
