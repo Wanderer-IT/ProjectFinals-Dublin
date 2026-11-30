@@ -32,8 +32,6 @@ export default function Checkout() {
   const [fulfillment, setFulfillment] = useState("pickup");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [branchId, setBranchId] = useState(1);
-  const [pickupMode, setPickupMode] = useState("ASAP");
-  const [pickupTime, setPickupTime] = useState("");
   const [address, setAddress] = useState(user?.address || "");
   const [note, setNote] = useState("");
   const [couponCode, setCouponCode] = useState("");
@@ -63,7 +61,7 @@ export default function Checkout() {
   useEffect(() => { if (fulfillment === "delivery" && paymentMethod === "cash") setPaymentMethod(""); }, [fulfillment, paymentMethod]);
 
   // Any change to the order means a NEW attempt, so it gets a NEW key. Retrying the SAME order reuses the key.
-  useEffect(() => { keyRef.current = null; }, [fulfillment, paymentMethod, branchId, pickupMode, pickupTime, address, note, cart.coupon?.code]);
+  useEffect(() => { keyRef.current = null; }, [fulfillment, paymentMethod, branchId, address, note, cart.coupon?.code]);
 
   const empty = cart.items.length === 0;
 
@@ -90,7 +88,6 @@ export default function Checkout() {
     const errors = {};
     if (!paymentMethod) errors.paymentMethod = "Choose how you want to pay";
     if (fulfillment === "delivery") { const msg = validateAddress(address); if (msg) errors.deliveryAddress = msg; }
-    if (fulfillment === "pickup" && pickupMode === "SCHEDULED" && !pickupTime) errors.pickupTime = "Choose a pickup time";
     setFieldErrors(errors);
     if (Object.keys(errors).length) return;
 
@@ -101,7 +98,7 @@ export default function Checkout() {
     keyRef.current = keyRef.current || newIdempotencyKey();
     const body = {
       fulfillment, paymentMethod, branchId: Number(branchId),
-      ...(fulfillment === "pickup" ? { pickupTime: pickupMode === "ASAP" ? "ASAP" : pickupTime } : { deliveryAddress: address.trim() }),
+      ...(fulfillment === "pickup" ? { pickupTime: "ASAP" } : { deliveryAddress: address.trim() }),
       ...(cart.coupon ? { couponCode: cart.coupon.code } : {}), // the server re-validates it; the client never decides the discount
       ...(note.trim() ? { note: note.trim() } : {}),
     };
@@ -186,11 +183,6 @@ export default function Checkout() {
             <TextField as="select" label="Branch" value={branchId} onChange={(e) => setBranchId(e.target.value)} error={fieldErrors.branchId}>
               {(branches.data || [{ id: 1, name: "BGC High Street" }]).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </TextField>
-            <div className="seg seg--light" role="radiogroup" aria-label="Pickup time">
-              <div className="seg__item"><input id="pt-asap" type="radio" name="pt" checked={pickupMode === "ASAP"} onChange={() => setPickupMode("ASAP")} /><label htmlFor="pt-asap">ASAP (10 min)</label></div>
-              <div className="seg__item"><input id="pt-sched" type="radio" name="pt" checked={pickupMode === "SCHEDULED"} onChange={() => setPickupMode("SCHEDULED")} /><label htmlFor="pt-sched">Pick a time</label></div>
-            </div>
-            {pickupMode === "SCHEDULED" && <TextField label="Pickup time" type="time" value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} error={fieldErrors.pickupTime} />}
           </section>
         ) : (
           <section className="card co-card stack" aria-labelledby="del-title">

@@ -116,7 +116,7 @@ export default function Rewards() {
               <span className="block__aside">This Week</span>
             </div>
             <ul className="tile-list">
-              {s.missions.map((m) => (
+              {s.missions.filter((m) => !/morning/i.test(`${m.key} ${m.title}`)).map((m) => (
                 <li key={m.key} className="tile">
                   <span className="round-icon round-icon--lg"><Icon name="leaf" size={24} /></span>
                   <div className="tile__text"><strong>{m.title}</strong><p className="muted">{m.description}</p></div>
