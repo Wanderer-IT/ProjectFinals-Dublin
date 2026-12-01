@@ -15,8 +15,6 @@ import { usePagedList } from "../hooks/usePagedList";
 import { getErrorMessage } from "../utils/errors";
 import { formatPeso, relativeDay } from "../utils/format";
 
-// Card summary: same drink on several lines is added up, the 2 with the most quantity are shown,
-// and the rest are hidden behind "+N more" (the full list is on the order's detail page).
 function summarizeItems(items) {
   const byName = new Map();
   for (const i of items) byName.set(i.name, (byName.get(i.name) || 0) + i.quantity);
@@ -25,7 +23,6 @@ function summarizeItems(items) {
   return ranked.length > 2 ? `${shown} +${ranked.length - 2} more` : shown;
 }
 
-// "Yesterday, Oct 24" / "Today, Nov 28" / "Oct 20" (the design shows the date after the day word)
 function dayLabel(iso) {
   const day = relativeDay(iso);
   if (day !== "Today" && day !== "Yesterday") return day;
@@ -108,7 +105,7 @@ export default function Orders() {
                   <button type="button" className="btn-pill btn-pill--dark" disabled={busyId === o.id || !online} onClick={() => reorder(o)}>{busyId === o.id ? "Adding..." : "Re Order"}</button>
                 )}
                 {o.status === "pending_payment" && <Link to={`/orders/${o.id}`} className="btn-pill btn-pill--dark">Finish payment</Link>}
-                {o.isActive && o.status !== "pending_payment" && <button type="button" className="btn-pill btn-pill--dark" onClick={() => navigate(`/orders/${o.id}`)}>Track order</button>}
+                {o.isActive && o.status !== "pending_payment" && <button type="button" className="btn-pill btn-pill--dark" onClick={() => navigate(`/orders/${o.id}`)}>View order</button>}
               </div>
             </li>
           );

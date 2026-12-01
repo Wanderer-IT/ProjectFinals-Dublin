@@ -19,7 +19,6 @@ function writeCachedUser(user) {
   try { user ? localStorage.setItem(USER_KEY, JSON.stringify(user)) : localStorage.removeItem(USER_KEY); } catch { /* storage blocked */ }
 }
 
-// Lifting state up: one place knows who is logged in (JWT-style token + role).
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readCachedUser);
   const [profile, setProfile] = useState(null); // { stats, perks } from /users/me

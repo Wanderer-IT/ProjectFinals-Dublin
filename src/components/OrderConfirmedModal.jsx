@@ -2,8 +2,6 @@ import { useEffect, useId, useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon";
 
-// "Order Confirmed!" popup shown after the customer is done paying. "View Order" goes to Order History.
-// `points` is what the server reported (or, before payment, an estimate); the server is the one that really awards them.
 export default function OrderConfirmedModal({ orderNumber, items = [], points = 0, pointsPaid = false, total, onClose, onLeave }) {
   const titleId = useId();
   const panelRef = useRef(null);
