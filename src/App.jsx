@@ -34,7 +34,7 @@ export default function App() {
   const showNav = NAV_PATHS.includes(pathname) || /^\/orders\/\d+$/.test(pathname);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${showNav ? " has-nav" : ""}`}>
       <OfflineBanner />
       <Suspense fallback={<main className="page" aria-busy="true"><SkeletonLoader variant="grid" count={4} /></main>}>
         <Routes>

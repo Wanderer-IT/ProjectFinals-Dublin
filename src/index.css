@@ -3159,3 +3159,305 @@ legend.co-card__head + * {
   color: var(--dark);
   white-space: nowrap;
 }
+
+
+/* =====================================================================
+   Desktop layout
+   Phones keep the single column + bottom tab bar. Tablets get a wider
+   column; from 1024px the tab bar becomes a left sidebar and pages use
+   the full window width with multi-column grids.
+   ===================================================================== */
+
+/* Sidebar-only bits stay hidden on phones and tablets. */
+.bottom-nav__brand,
+.bottom-nav__desk {
+  display: none;
+}
+
+@keyframes pop {
+  from {
+    transform: translate(-50%, calc(-50% + 12px));
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+/* ---------- tablets (768px+) ---------- */
+@media (min-width: 768px) {
+  :root {
+    --shell: 720px;
+  }
+  .page {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- desktop (1024px+) ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 0px; /* no bottom bar, so nothing needs to clear it */
+    --sidebar: 248px;
+    --content: 1120px;
+  }
+
+  body {
+    background: var(--bg);
+    font-size: 16px;
+  }
+
+  /* shell: full window width, content centered inside it */
+  .app-shell {
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+  }
+  .app-shell.has-nav {
+    padding-left: var(--sidebar);
+  }
+  .page {
+    width: 100%;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 32px 48px 56px;
+    gap: 20px;
+  }
+  .page--with-bar {
+    padding-bottom: 56px;
+  }
+  .page--center {
+    min-height: 70dvh;
+  }
+  .page--auth {
+    max-width: 520px;
+    padding-top: 64px;
+  }
+  .page--peach {
+    max-width: none;
+  }
+  .offline-banner {
+    justify-content: center;
+  }
+
+  /* sidebar navigation (same <nav> as the phone tab bar) */
+  .bottom-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar);
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 16px 24px;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .bottom-nav__brand {
+    display: block;
+    padding: 0 12px;
+  }
+  .bottom-nav__brand img {
+    display: block;
+    width: 120px;
+    height: auto;
+  }
+  .bottom-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 0;
+  }
+  .bottom-nav__desk {
+    display: block;
+  }
+  .bottom-nav__desk--first {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .bottom-nav__link,
+  .bottom-nav__link.is-active {
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 15px;
+    border-radius: 14px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .bottom-nav__link svg {
+    width: 22px;
+    height: 22px;
+  }
+  .bottom-nav__link:not(.is-active) span {
+    font-weight: 600;
+  }
+  .bottom-nav__link:not(.is-active):hover {
+    background: var(--peach);
+    color: var(--brown);
+  }
+
+  /* menu grid */
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .chips--even {
+    max-width: 480px;
+  }
+  .search {
+    max-width: 560px;
+  }
+
+  /* pop-up panels become centered dialogs instead of phone-width bottom sheets */
+  .sheet {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    width: min(560px, calc(100vw - 48px));
+    max-height: 84dvh;
+    border-radius: 26px;
+    padding-bottom: 22px;
+    animation: pop 0.22s ease-out;
+  }
+  .cart-sheet {
+    width: 460px;
+    bottom: 24px;
+    max-height: calc(100dvh - 48px);
+  }
+  .confirm-wrap {
+    place-items: center;
+  }
+  .confirm {
+    width: min(100%, 460px);
+  }
+  .pwa-toast {
+    width: 440px;
+    bottom: 24px;
+  }
+  .toasts {
+    width: 420px;
+    bottom: 88px;
+  }
+
+  /* sticky action bars sit inside the content column instead of spanning a phone */
+  .action-bar {
+    position: sticky;
+    bottom: 16px;
+    left: auto;
+    width: auto;
+    transform: none;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 14px 16px;
+  }
+
+  /* product detail: photo on the left, options on the right */
+  .page--with-bar:has(> .detail-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    row-gap: 20px;
+    align-items: start;
+    max-width: 1000px;
+  }
+  .page--with-bar:has(> .detail-hero) > .page-header {
+    grid-column: 1 / -1;
+  }
+  .page--with-bar:has(> .detail-hero) > .detail-hero {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    position: sticky;
+    top: 32px;
+  }
+  .page--with-bar:has(> .detail-hero) > article {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .page--with-bar:has(> .detail-hero) > .action-bar {
+    grid-column: 2;
+    grid-row: 3;
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* cart: items on the left, coupon + totals on the right */
+  .page--with-bar:has(> .cart-list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 32px;
+    row-gap: 16px;
+    align-items: start;
+    max-width: 1040px;
+  }
+  .page--with-bar:has(> .cart-list) > * {
+    grid-column: 2;
+  }
+  .page--with-bar:has(> .cart-list) > .page-header,
+  .page--with-bar:has(> .cart-list) > .alert {
+    grid-column: 1 / -1;
+  }
+  .page--with-bar:has(> .cart-list) > .cart-list {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+  }
+  .page--with-bar:has(> .cart-list) > .action-bar {
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* checkout: one comfortable centered column, pay button sticks to the bottom of the window */
+  .co-page {
+    max-width: 760px;
+  }
+  .co-page .action-bar {
+    margin-top: 8px;
+  }
+
+  /* simple list pages read better narrower than the full window */
+  .page:has(> .tile),
+  .page:has(> .order-list) {
+    max-width: 860px;
+  }
+
+  /* hover affordances (phones have no hover) */
+  .product-card,
+  .card.ai-banner {
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .product-card:hover,
+  .card.ai-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px #5b2f1a22;
+  }
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+}
+
+/* ---------- large desktop (1440px+) ---------- */
+@media (min-width: 1440px) {
+  :root {
+    --content: 1280px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
