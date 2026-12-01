@@ -1,3 +1,4 @@
+// Gray placeholder shapes while data loads (variant: "grid" | "list" | "detail").
 export default function SkeletonLoader({ variant = "grid", count = 4 }) {
   if (variant === "detail") {
     return (

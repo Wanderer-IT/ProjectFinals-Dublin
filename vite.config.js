@@ -41,7 +41,7 @@ export default defineConfig({
           { urlPattern: ({ url }) => url.pathname.startsWith("/api/v1/"), handler: "NetworkOnly", method: "DELETE" },
 
           {
-            urlPattern: ({ url }) => /^\/api\/v1\/(auth|checkout|webhooks|payments|cart|orders|users|rewards|favorites|notifications|ai|contact|home)/.test(url.pathname),
+            urlPattern: ({ url }) => /^\/api\/v1\/(auth|checkout|webhooks|payments|cart|orders|users|rewards|favorites|ai|contact|home)/.test(url.pathname),
             handler: "NetworkOnly",
           },
           // Public menu data: show the cached copy immediately, refresh it in the background.

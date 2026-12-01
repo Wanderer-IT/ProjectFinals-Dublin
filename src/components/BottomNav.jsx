@@ -12,7 +12,6 @@ const ITEMS = [
 // Extra destinations. On phones they are reached from the pages themselves, so these only appear in the desktop sidebar.
 const DESKTOP_ITEMS = [
   { to: "/favorites", label: "Favorites", icon: "heart" },
-  { to: "/notifications", label: "Notifications", icon: "bell" },
   { to: "/ai-assistant", label: "AI assistant", icon: "sparkle" },
   { to: "/contact", label: "Contact", icon: "chat" },
 ];

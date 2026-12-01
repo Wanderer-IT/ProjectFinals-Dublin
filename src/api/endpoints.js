@@ -66,11 +66,6 @@ export const rewardsApi = {
   checkIn: () => request("/rewards/streak/check-in", { method: "POST" }),
 };
 
-export const notificationsApi = {
-  list: (params, signal) => request(`/notifications${qs(params)}`, { signal }),
-  readAll: () => request("/notifications/read-all", { method: "POST" }),
-};
-
 export const aiApi = {
   recommend: (query, signal) => request("/ai/recommendations", { method: "POST", body: { query }, signal }),
 };

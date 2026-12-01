@@ -74,7 +74,7 @@ These tests are not included in the zip: they need extra packages (vitest, jsdom
 - [x] Cache names, max entries and max age configured
 - [x] `navigateFallback: /index.html` (deny-list for `/api/`)
 - [x] Update flow: prompt (`ReloadPrompt`, `registerType: 'prompt'`)
-- [x] Never cached: POST / PATCH / PUT / DELETE, `/checkout`, `/auth`, `/webhooks` (plus payments, cart, orders, users, rewards, favorites, notifications, ai, contact, home) [explicit NetworkOnly routes, inspected in the built `sw.js`]
+- [x] Never cached: POST / PATCH / PUT / DELETE, `/checkout`, `/auth`, `/webhooks` (plus payments, cart, orders, users, rewards, favorites, ai, contact, home) [explicit NetworkOnly routes, inspected in the built `sw.js`]
 - [ ] Confirm in DevTools > Application > Cache Storage that only `workbox-precache-*`, `menu-api-cache` and `product-images` exist
 
 ## E. Offline UX

@@ -37,7 +37,7 @@ This repository contains the **frontend only**. It talks to the Brew Go Express.
 - **Maya payment flow**: redirect to the hosted checkout page, then verify the result with the backend
 - **Orders**: history, order details, cancel, reorder
 - **Rewards**: points, rewards catalog, redeemable coupons, daily streak check-in, history
-- **Favorites**, **Notifications**, **Profile** (including saved payment methods), **Contact**
+- **Favorites**, **Profile** (including saved payment methods), **Contact**
 - **AI Assistant**: describe what you're craving and get menu recommendations (labeled "AI-Assisted", with an automatic keyword-search fallback)
 - **Auth**: register / login with email or phone, Terms of Service and Privacy Policy acceptance, protected routes
 - **PWA**: installable, app-shell precache, update prompt, offline banner
@@ -206,13 +206,13 @@ frontend/
 | `/payment/success`, `/payment/cancelled` | Payment result | 🔒 Logged in |
 | `/orders`, `/orders/:id` | Order history and details | 🔒 Logged in |
 | `/rewards` | Rewards | 🔒 Logged in |
-| `/favorites`, `/notifications`, `/profile` | Account pages | 🔒 Logged in |
+| `/favorites`, `/profile` | Account pages | 🔒 Logged in |
 =======
 | `/cart`, `/checkout` | Cart and checkout | Logged in |
 | `/payment/success`, `/payment/cancelled` | Payment result | Logged in |
 | `/orders`, `/orders/:id` | Order history and details | Logged in |
 | `/rewards` | Rewards | Logged in |
-| `/favorites`, `/notifications`, `/profile` | Account pages | Logged in |
+| `/favorites`, `/profile` | Account pages | Logged in |
 >>>>>>> cf6203274b289cc545c9c5f63b73f51c3223be3d
 | `*` | Not found | Public |
 
@@ -286,7 +286,7 @@ The `requestId` is shown in error alerts as a "Reference" for support.
 | --- | --- |
 | Menu data (`products`, `categories`, `branches`) | Stale-While-Revalidate (24 hours, max 100 entries) |
 | Product images and icons | Cache First (30 days, max 80 entries) |
-| Auth, cart, checkout, orders, payments, users, rewards, favorites, notifications, AI, contact | **Network Only** |
+| Auth, cart, checkout, orders, payments, users, rewards, favorites, AI, contact | **Network Only** |
 | Any `POST` / `PATCH` / `PUT` / `DELETE` to `/api/v1/` | **Network Only** |
 
 - **Offline UX**: an offline banner is shown, checkout and the AI assistant are disabled, and the cart is viewable from a local copy. Totals are never trusted from that copy.
