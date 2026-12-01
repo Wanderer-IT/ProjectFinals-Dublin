@@ -6,7 +6,6 @@ import { formatPeso } from "../utils/format";
 import Icon from "./Icon";
 import QuantityStepper from "./QuantityStepper";
 
-// "ON CART" popup. It floats over whatever page the customer is on (usually the menu) instead of being its own page.
 export default function CartSheet() {
   const { cart, cartOpen, closeCart, loading, stale, refresh, setQuantity, removeItem } = useCart();
   const { online } = useNetwork();
@@ -15,7 +14,6 @@ export default function CartSheet() {
   const panelRef = useRef(null);
   const [editing, setEditing] = useState(false);
 
-  // Fresh server data every time the popup opens (the saved copy is only a fallback).
   useEffect(() => {
     if (!cartOpen) return undefined;
     setEditing(false);

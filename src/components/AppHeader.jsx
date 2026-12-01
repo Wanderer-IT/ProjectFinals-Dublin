@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import logo from "../assets/brewgo-logo.png";
 import { useAuth } from "../context/AuthContext";
 
-// Shared top bar for Orders, Profile and Rewards: logo, centered title and profile shortcut.
 export default function AppHeader({ title }) {
   const { user } = useAuth();
   return (
