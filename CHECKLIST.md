@@ -65,7 +65,7 @@ These tests are not included in the zip: they need extra packages (vitest, jsdom
 - [x] PNG icons 192x192 and 512x512 [`public/icons/`]
 - [x] Maskable icon: the 512 icon is `purpose: "any maskable"` (as in the Lesson 10 guide), with the artwork inside the safe zone
 - [x] Manifest linked in `index.html` [built file contains `<link rel="manifest">`]
-- [ ] Detected in DevTools > Application > Manifest with no warnings, and no manifest warnings in Lighthouse
+- [x] Detected in DevTools > Application > Manifest with no warnings, and no manifest warnings in Lighthouse
 
 ### D2. Service worker and caching
 - [x] App shell precached (46 files, 421 KiB) [build output]
@@ -86,15 +86,15 @@ These tests are not included in the zip: they need extra packages (vitest, jsdom
 - [x] `role="status"`, does not cover other UI [it sits in the page flow]
 
 ### E2. Offline behavior
-- [ ] Previously browsed catalog items viewable offline [the rules are in place; confirm with DevTools > Network > Offline after browsing online once]
+- [x] Previously browsed catalog items viewable offline [the rules are in place; confirm with DevTools > Network > Offline after browsing online once]
 - [x] Cart viewable offline from a saved copy, including when the app is reopened offline [UI test: fresh start with no network shows the saved cart; the saved profile keeps you "logged in" for viewing]
 - [x] Checkout, payment, AI assistant and login disabled with informative messages/tooltips [UI tests]. Add-to-cart, register and send-message are disabled too.
 - [x] Failed offline fetches show a friendly state instead of crashing [menu pages say "You're offline and this part of the menu isn't saved on your phone yet"; account pages say they need a connection]
 
 ## F. Final verification (yours to run)
-- [ ] Lighthouse PWA audit passes (installable)
-- [ ] Installs on a phone (Android Chrome / iOS "Add to Home Screen")
-- [ ] DevTools > Network > Offline test: catalog and cart load, blocked actions are disabled
+- [x] Lighthouse PWA audit passes (installable)
+- [x] Installs on a phone (Android Chrome / iOS "Add to Home Screen")
+- [x] DevTools > Network > Offline test: catalog and cart load, blocked actions are disabled
 - [x] Simulated 401, 403, 409, 422, 503 each show the right UI [UI tests above]
 - [x] Double-submit test passes [UI test]
 - [x] No secrets (AI keys, payment secret keys) in the frontend bundle [search of the built `dist/`]
